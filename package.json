@@ -1,0 +1,54 @@
+{
+  "name": "nuclear-plugin-lastfm",
+  "version": "0.1.0",
+  "description": "Last.fm scrobbling and now playing integration for Nuclear music player",
+  "author": "nukeop",
+  "license": "AGPL-3.0-only",
+  "main": "dist/index.js",
+  "type": "module",
+  "nuclear": {
+    "displayName": "Last.fm",
+    "category": "scrobbling",
+    "icon": {
+      "type": "link",
+      "link": "https://www.last.fm/static/images/lastfm_avatar_twitter.52a5d69a85ac.png"
+    },
+    "permissions": []
+  },
+  "keywords": ["nuclear", "plugin", "lastfm", "scrobbling"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NuclearPlayer/nuclear-plugin-lastfm.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NuclearPlayer/nuclear-plugin-lastfm/issues"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --format=cjs --platform=browser --target=es2022 --external:@nuclearplayer/plugin-sdk --external:@nuclearplayer/ui --external:react --external:react/jsx-runtime --outfile=dist/index.js",
+    "lint": "eslint 'src/**/*.{ts,tsx}' eslint.config.ts",
+    "lint:fix": "eslint 'src/**/*.{ts,tsx}' eslint.config.ts --fix",
+    "format": "prettier --write 'src/**/*.{ts,tsx}'",
+    "format:check": "prettier --check 'src/**/*.{ts,tsx}'",
+    "release": "pnpm build && zip -r plugin.zip dist package.json README.md"
+  },
+  "files": ["dist", "README.md"],
+  "dependencies": {
+    "@nuclearplayer/plugin-sdk": "^2.4.1",
+    "blueimp-md5": "^2.19.0"
+  },
+  "packageManager": "pnpm@10.16.1",
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
+    "@types/blueimp-md5": "^2.18.2",
+    "esbuild": "^0.24.0",
+    "eslint": "10.0.0-rc.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
+    "globals": "^17.3.0",
+    "jiti": "^2.6.1",
+    "prettier": "^3.8.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "8.54.1-alpha.5"
+  }
+}

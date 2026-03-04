@@ -1,0 +1,1 @@
+export { LastFmAuthWidget } from './AuthWidget';
