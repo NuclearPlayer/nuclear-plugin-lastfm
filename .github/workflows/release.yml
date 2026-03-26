@@ -9,7 +9,14 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - run: zip -r plugin.zip src package.json README.md
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: zip -r plugin.zip dist package.json README.md
       - uses: softprops/action-gh-release@v2
         with:
           files: plugin.zip
