@@ -27,14 +27,12 @@ export class LastFmClient {
     this.#fetch = fetchFn;
   }
 
-  async #signedGet<T>(
-    baseParams: Record<string, string>,
+  async #get<T>(
+    params: Record<string, string>,
     errorContext: string,
   ): Promise<T> {
-    const signature = createApiSignature(baseParams, LASTFM_API_SECRET);
-    const params = { ...baseParams, api_sig: signature, format: 'json' };
-
-    const url = `${LASTFM_API_URL}?${new URLSearchParams(params).toString()}`;
+    const allParams = { ...params, api_key: LASTFM_API_KEY, format: 'json' };
+    const url = `${LASTFM_API_URL}?${new URLSearchParams(allParams).toString()}`;
     const response = await this.#fetch(url);
     const data = (await response.json()) as Record<string, unknown>;
 
@@ -45,6 +43,14 @@ export class LastFmClient {
     }
 
     return data as T;
+  }
+
+  async #signedGet<T>(
+    baseParams: Record<string, string>,
+    errorContext: string,
+  ): Promise<T> {
+    const signature = createApiSignature(baseParams, LASTFM_API_SECRET);
+    return this.#get<T>({ ...baseParams, api_sig: signature }, errorContext);
   }
 
   async #signedPost<T>(

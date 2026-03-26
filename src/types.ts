@@ -51,3 +51,40 @@ export type LastFmConnectedAuth = {
 };
 
 export type LastFmAuthState = LastFmPendingAuth | LastFmConnectedAuth | null;
+
+export type LastFmSimilarTrack = {
+  name: string;
+  artist: { name: string; mbid?: string };
+  match: number;
+  image?: Array<{ '#text': string; size: string }>;
+};
+
+export type LastFmSimilarTracksResponse = {
+  similartracks: {
+    track: LastFmSimilarTrack[];
+  };
+};
+
+export type LastFmSimilarArtist = {
+  name: string;
+  match: number;
+  image?: Array<{ '#text': string; size: string }>;
+};
+
+export type LastFmSimilarArtistsResponse = {
+  similarartists: {
+    artist: LastFmSimilarArtist[];
+  };
+};
+
+export type LastFmTopTrack = {
+  name: string;
+  artist: { name: string };
+  image?: Array<{ '#text': string; size: string }>;
+};
+
+export type LastFmTopTracksResponse = {
+  toptracks: {
+    track: LastFmTopTrack[];
+  };
+};
