@@ -1,18 +1,17 @@
-import type { NuclearPlugin, NuclearPluginAPI, Track } from '@nuclearplayer/plugin-sdk';
+import type {
+  NuclearPlugin,
+  NuclearPluginAPI,
+  Track,
+} from '@nuclearplayer/plugin-sdk';
 
 import { LastFmClient } from './client';
-import { SETTINGS, WIDGET_ID } from './config';
 import { LastFmAuthWidget } from './components/AuthWidget';
+import { SETTINGS, WIDGET_ID } from './config';
+import { createDiscoveryProvider } from './discovery/provider';
 import type { LastFmAuthState } from './types';
+import { artistName } from './utils';
 
 let cleanup: (() => void) | null = null;
-
-const getArtistName = (track: Track): string => {
-  if (!track.artists) {
-    return 'Unknown Artist';
-  }
-  return track.artists.map((artist) => artist.name).join(', ');
-};
 
 const plugin: NuclearPlugin = {
   async onEnable(api: NuclearPluginAPI) {
@@ -42,6 +41,10 @@ const plugin: NuclearPlugin = {
 
     api.Settings.registerWidget(WIDGET_ID, LastFmAuthWidget);
 
+    const discoveryProviderId = api.Providers.register(
+      createDiscoveryProvider(api, client),
+    );
+
     const getSessionKey = async (): Promise<string | null> => {
       const authState = await api.Settings.get<LastFmAuthState>(
         SETTINGS.AUTH_WIDGET,
@@ -63,7 +66,7 @@ const plugin: NuclearPlugin = {
       'trackFinished',
       async (track: Track) => {
         try {
-          const artist = getArtistName(track);
+          const artist = artistName(track);
           api.Logger.info(`Track finished: ${artist} - ${track.title}`);
 
           const sessionKey = await getSessionKey();
@@ -115,7 +118,7 @@ const plugin: NuclearPlugin = {
             return;
           }
 
-          const artist = getArtistName(track);
+          const artist = artistName(track);
           const durationSeconds = track.durationMs
             ? Math.round(track.durationMs / 1000)
             : undefined;
@@ -139,6 +142,7 @@ const plugin: NuclearPlugin = {
 
     cleanup = () => {
       unsubscribers.forEach((unsub) => unsub());
+      api.Providers.unregister(discoveryProviderId);
       api.Settings.unregisterWidget(WIDGET_ID);
     };
   },

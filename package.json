@@ -4,7 +4,7 @@
   "description": "Last.fm scrobbling and now playing integration for Nuclear music player",
   "author": "nukeop",
   "license": "AGPL-3.0-only",
-  "main": "dist/index.js",
+  "main": "src/index.ts",
   "type": "module",
   "nuclear": {
     "displayName": "Last.fm",
@@ -15,7 +15,12 @@
     },
     "permissions": []
   },
-  "keywords": ["nuclear", "plugin", "lastfm", "scrobbling"],
+  "keywords": [
+    "nuclear",
+    "plugin",
+    "lastfm",
+    "scrobbling"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/NuclearPlayer/nuclear-plugin-lastfm.git"
@@ -31,9 +36,12 @@
     "format:check": "prettier --check 'src/**/*.{ts,tsx}'",
     "release": "pnpm build && zip -r plugin.zip dist package.json README.md"
   },
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "dependencies": {
-    "@nuclearplayer/plugin-sdk": "^2.4.1",
+    "@nuclearplayer/plugin-sdk": "^2.7.0",
     "blueimp-md5": "^2.19.0"
   },
   "packageManager": "pnpm@10.16.1",

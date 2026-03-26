@@ -8,6 +8,9 @@ import type {
   LastFmNowPlayingResponse,
   LastFmScrobbleResponse,
   LastFmSession,
+  LastFmSimilarArtistsResponse,
+  LastFmSimilarTracksResponse,
+  LastFmTopTracksResponse,
 } from './types';
 
 const optionalParams = (
@@ -127,6 +130,34 @@ export class LastFmClient {
         }),
       },
       'scrobble',
+    );
+  }
+
+  async getSimilarTracks(
+    artist: string,
+    track: string,
+  ): Promise<LastFmSimilarTracksResponse> {
+    return this.#get<LastFmSimilarTracksResponse>(
+      { method: 'track.getSimilar', artist, track },
+      'getSimilarTracks',
+    );
+  }
+
+  async getArtistTopTracks(
+    artist: string,
+  ): Promise<LastFmTopTracksResponse> {
+    return this.#get<LastFmTopTracksResponse>(
+      { method: 'artist.getTopTracks', artist },
+      'getArtistTopTracks',
+    );
+  }
+
+  async getSimilarArtists(
+    artist: string,
+  ): Promise<LastFmSimilarArtistsResponse> {
+    return this.#get<LastFmSimilarArtistsResponse>(
+      { method: 'artist.getSimilar', artist },
+      'getSimilarArtists',
     );
   }
 
